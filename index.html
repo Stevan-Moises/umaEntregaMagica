@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Entrega Mágica</title>
+    <link rel="stylesheet" href="./src/css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="./src/img/selo-hogwarts.png" type="image/x-icon">
+</head>
+<body>
+
+    <div id="tela-inicial">
+        <div class="conteudo-inicial">
+            <p>Uma coruja está tentando te entregar algo...</p>
+            <button id="botao-iniciar">Receber Encomenda</button>
+        </div>
+    </div>
+
+    <div class="conteiner-principal">
+        <div class="controlador-envelope" id="id-envelope">
+            <div class="envelope-corpo">
+                <div class="aba-fundo"></div>
+
+                <div class="carta">
+                    <div class="conteudo-carta">
+                        
+                        <div class="carta-header">
+                            <img src="./src/img/logo-hogwarts.png" alt="Brasão Hogwarts" class="img-cabecalho">
+                            <h2>Escola de Magia e Bruxaria de Hogwarts</h2>
+                        </div>
+
+                        <div id="texto-magico"></div>
+
+                        <div id="texto-origem" style="display: none;">
+                            <p>Prezada Srta. Anny Silva,</p>
+                            <p>Temos o prazer de informar que V.Sa. tem uma vaga na Escola de Magia e Bruxaria de Hogwarts.</p>
+                            <p>Um baú contendo seus suprimentos especiais foi encantado para chegar até sua localização atual. No entanto, por medidas de segurança do Ministério da Magia, este artefato encontra-se protegido por um Feitiço de Bloqueio e só poderá ser aberto pela bruxa designada.</p>
+                            <p>Para que o lacre seja rompido, é necessário que a senhorita cumpra os requisitos do Protocolo de Iniciação: deverá demonstrar sua aptidão e agilidade, comprovar seu conhecimento em História da Magia e submeter-se à avaliação oficial do Chapéu Seletor.</p>
+                            <p>Vale ressaltar uma nota final: a aritmancia antiga diz que o Sete é o número mágico mais poderoso de todos, capaz de criar vínculos inquebráveis. Que este presente celebre não apenas sua admissão, mas os sete anos de magia real que você trouxe para a minha vida.</p>
+                            <p>O ano letivo começa em breve. Estamos aguardando a sua chegada.</p>
+                        </div>
+
+                        <div class="assinatura-container escondido" id="assinatura-carta">
+                            <div class="assinatura-grid">
+                                <div class="coluna-assinatura">
+                                    <p class="atenciosamente">Atenciosamente,</p>
+                                    <strong>Minerva McGonagall</strong>
+                                    <span>Diretora Substituta</span>
+                                </div>
+                                <div class="coluna-assinatura">
+                                    <p class="atenciosamente">Com todo amor,</p>
+                                    <strong>Stevan Silva</strong>
+                                    <span>Monitor Chefe</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="espaco-final"></div>
+                    </div>
+                </div>
+
+                <div class="aba-frente"></div>
+                <div class="aba-superior"></div>
+                <div class="selo-cera">
+                    <img src="./src/img/selo-hogwarts.png" alt="Selo Hogwarts">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="area-botoes" class="escondido">
+        <button id="botao-varinha" class="botao-magico">
+            Pegue sua varinha
+        </button>
+
+        <button id="botao-mapa" class="botao-magico escondido">
+            Juro solenemente não fazer nada de bom
+        </button>
+    </div>
+
+    <div id="camada-mapa"></div>
+
+    <div id="camada-trivia" class="escondido">
+        
+        <div id="intro-trivia" class="card-bruxo">
+            <h1>Os Senhores Aluado, Rabicho, Almofadinhas e Pontas...</h1>
+            <p>
+                ...apresentam seus cumprimentos à <span class="destaque">Srta. Anny Silva</span> e solicitam, com a devida elegância, que ela prove não ser uma trouxa disfarçada antes de ter acesso aos segredos deste mapa.
+            </p>
+            <button id="btn-start-trivia" class="botao-magico">Juro que sou uma Bruxa</button>
+        </div>
+
+        <div id="jogo-trivia" class="conteudo-trivia escondido">
+            <h2 id="pergunta-texto"></h2>
+            <div id="opcoes-trivia"></div>
+            <div id="feedback-trivia" class="escondido">
+                <p id="explicacao-texto"></p>
+                <button id="btn-next-trivia" class="botao-magico">Próxima Pergunta</button>
+            </div>
+        </div>
+
+        <div id="final-trivia" class="card-bruxo escondido">
+            <h1>Malfeito Feito!</h1>
+            <p>
+                O Mapa se dá por satisfeito. Mais do que conhecimento livresco, você demonstrou ter a intuição de uma verdadeira bruxa.
+            </p>
+            <p>
+                Mas guarde seus pergaminhos agora. A teoria acabou... e sinto um zumbido dourado e veloz se aproximando.
+            </p>
+            <br>
+            <button id="btn-ir-pomo" class="botao-magico">Preparar Reflexos</button>
+        </div>
+    </div>
+
+    <div id="camada-jogo" class="escondido">
+        <h2 id="texto-aviso" class="texto-magico-aviso">Algo veloz se aproxima...</h2>
+        <h2 id="texto-missao" class="escondido">Capture o Pomo de Ouro!</h2>
+        
+        <div id="pomo" class="pomo escondido">
+            <img src="./src/img/pomo.png" alt="Pomo de Ouro">
+        </div>
+
+        <div id="mensagem-vitoria" class="escondido">
+            <div class="card-bruxo conteudo-vitoria">
+                <h1>Uma Captura Eterna</h1>
+                <div class="texto-romantico">
+                    <p>
+                        Dizem que o Pomo de Ouro possui uma <span class="destaque">Memória Corporal</span>: ele reconhece, para sempre, o toque da primeira pessoa que o capturou.
+                    </p>
+                    <p>
+                        De certa forma, eu sou como este Pomo. Fui capturado por você e, desde então, só respondo ao seu toque.
+                    </p>
+                    <p>
+                        Este prêmio carrega um segredo físico, tal como na lenda: <em>"Eu abro no fecho"</em>. Que ele envolva seu pulso e te lembre, todos os dias, que a maior magia de todas é ter você.
+                    </p>
+                </div>
+                <div class="rodape-vitoria">
+                    <p class="chamada-chapeu">O Chapéu Seletor deseja falar com você...</p>
+                    <button id="botao-continuar" class="botao-magico">Ir para a Seleção</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="camada-chapeu" class="escondido">
+        <div class="chapeu-container">
+            <img src="./src/img/chapeu.png" id="img-chapeu" alt="Chapéu Seletor">
+            <div id="balao-chapeu" class="balao-flutuante escondido">Hum...</div>
+        </div>
+        <h2 id="texto-chapeu"></h2>
+        <div id="opcoes-chapeu"></div>
+        <div id="resultado-final" class="escondido">
+            <img src="./src/img/Corvinal.png" class="brasao-final" id="img-brasao-final" alt="Casa">
+            <p class="texto-corvinal">CORVINAL!</p>
+        </div>
+    </div>
+
+    <div id="camada-final" class="escondido">
+        <div class="card-bruxo conteudo-final">
+            
+            <h1 id="titulo-final">Minha Última Mágica</h1>
+            
+            <div id="texto-instrucao">
+                <p>
+                    Parabéns por ter chegado até aqui. Você provou sua intuição e agilidade, preenchendo todos os requisitos do <span class="destaque">Mapa</span> e do <span class="destaque">Chapéu</span>.
+                </p>
+                <p>
+                    Sua <strong>"caixa de suprimentos"</strong> finalmente aceitou o seu toque e a magia de proteção se dissipou.
+                </p>
+                <p class="aviso-perigo">
+                    Mas cuidado... Sinto uma energia agitada vindo dela. Acho que não tem apenas suprimentos aí dentro.
+                </p>
+            </div>
+            
+            <button id="botao-alohomora" class="botao-magico-final">
+                ✨ ALOHOMORA ✨
+            </button>
+
+            <div id="mensagem-final-amor" class="escondido">
+                <h2 class="titulo-aberto">ABERTO!</h2>
+                
+                <p class="frase-magia">
+                    "Que a magia de hoje seja apenas uma faísca perto de tudo que ainda vamos viver."
+                </p>
+                
+                <p class="frase-eu-te-amo">EU TE AMO.</p>
+                
+                <div class="divisor-magico"></div>
+                
+                <h3 class="texto-feliz-anos">FELIZ 7 ANOS</h3>
+
+                <button id="btn-vira-tempo" class="botao-discreto">
+                    Uma magia que nunca para... ⏳
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="camada-cronometro" class="escondido">
+        <div class="fundo-aneis">
+            <div class="anel anel-1"></div>
+            <div class="anel anel-2"></div>
+            <div class="anel anel-3"></div>
+        </div>
+        
+        <div class="conteudo-cronometro">
+            <p class="frase-vira-tempo">
+                "Se eu tivesse um Vira-Tempo, eu não mudaria nada.<br>Eu apenas voltaria para reviver cada um destes segundos com você."
+            </p>
+            
+            <div class="grid-tempo">
+                <div class="bloco-tempo">
+                    <span id="anos">0</span>
+                    <span class="legenda">Anos</span>
+                </div>
+                <div class="bloco-tempo">
+                    <span id="dias">0</span>
+                    <span class="legenda">Dias</span>
+                </div>
+                <div class="bloco-tempo">
+                    <span id="horas">0</span>
+                    <span class="legenda">Horas</span>
+                </div>
+                <div class="bloco-tempo">
+                    <span id="minutos">0</span>
+                    <span class="legenda">Min</span>
+                </div>
+                <div class="bloco-tempo">
+                    <span id="segundos">0</span>
+                    <span class="legenda">Seg</span>
+                </div>
+            </div>
+
+            <p class="data-inicio">Desde 12 de Dezembro de 2018</p>
+        </div>
+    </div>
+
+    <script src="./src/js/script.js"></script>
+</body>
+</html>
