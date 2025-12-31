@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    
+
     // ========================================================================
     // ⚙️ PAINEL DE CONTROLE (AJUSTE TUDO AQUI)
     // ========================================================================
@@ -49,23 +49,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const envelope = document.getElementById('id-envelope');
     const btnIniciar = document.getElementById('botao-iniciar');
     const telaInicial = document.getElementById('tela-inicial');
-    const btnMapa = document.getElementById('botao-mapa'); 
+    const btnMapa = document.getElementById('botao-mapa');
     const btnVarinha = document.getElementById('botao-varinha');
     const camadaMapa = document.getElementById('camada-mapa');
     const areaBotoes = document.getElementById('area-botoes');
     const btnContinuar = document.getElementById('botao-continuar');
-    
+
     // Carta
     const areaTextoMagico = document.getElementById('texto-magico');
     const assinatura = document.getElementById('assinatura-carta');
     const cartaInterna = document.querySelector('.carta');
-    
-    let textoJaDigitado = false; 
+
+    let textoJaDigitado = false;
 
     // --- CARREGAMENTO DE ÁUDIOS ---
     const audioMagia = new Audio('./src/sons/magia.mp3');
     const audioAbrir = new Audio('./src/sons/abrir.mp3');
-    const audioMapa = new Audio('./src/sons/mapa.mp3'); 
+    const audioMapa = new Audio('./src/sons/mapa.mp3');
     const audioTema = new Audio('./src/sons/tema.mp3');
     const audioDestrancar = new Audio('./src/sons/destrancar.mp3');
     const audioChapeuFinal = new Audio('./src/sons/chapeu-final.mp3');
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Listas de sons aleatórios
     const listaSonsPomo = ['./src/sons/pomo1.mp3', './src/sons/pomo2.mp3'];
     const listaSonsPapel = ['./src/sons/papel1.mp3', './src/sons/papel2.mp3', './src/sons/papel3.mp3'];
-    
+
     // Sons das reações do quiz (mapeados com o CONFIG)
     const listaAudiosReacoes = [
         './src/sons/chapeu1.mp3',
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     // Aplicando Volumes do CONFIG
-    audioTema.loop = true; 
+    audioTema.loop = true;
     audioTema.volume = CONFIG.volumes.tema;
     audioMagia.volume = CONFIG.volumes.magia;
     audioAbrir.volume = CONFIG.volumes.abrir_carta;
@@ -91,8 +91,8 @@ document.addEventListener("DOMContentLoaded", () => {
     audioDestrancar.volume = CONFIG.volumes.destrancar;
     audioChapeuFinal.volume = CONFIG.volumes.chapeu_fala;
 
-    let intervaloBrilho; 
-    let timeoutsSom = []; 
+    let intervaloBrilho;
+    let timeoutsSom = [];
     const sonsHQ = ["CLACK!", "TIC!", "TAP!", "BAM!", "POW!"];
     const cores = ["vermelho", "amarelo", "laranja", "branco"];
 
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const i = Math.floor(Math.random() * listaSonsPapel.length);
         const audio = new Audio(listaSonsPapel[i]);
         audio.volume = CONFIG.volumes.papel;
-        audio.play().catch(e => {});
+        audio.play().catch(e => { });
     }
 
     // --- EFEITOS VISUAIS ---
@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function criarParticulaNoCaractere(x, y) {
-        for(let i=0; i<2; i++) {
+        for (let i = 0; i < 2; i++) {
             const offsetX = (Math.random() - 0.5) * 15;
             const offsetY = (Math.random() - 0.5) * 15;
             criarBrilho(x + offsetX, y + offsetY, 0.7);
@@ -142,29 +142,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const txt = sonsHQ[Math.floor(Math.random() * sonsHQ.length)];
         const cor = cores[Math.floor(Math.random() * cores.length)];
         som.innerText = txt; som.classList.add(cor);
-        
+
         const rect = envelope.getBoundingClientRect();
-        const posX = rect.left + rect.width/2 + (Math.random() * 100 - 50);
-        const posY = rect.top + rect.height/2 + (Math.random() * 60 - 30);
+        const posX = rect.left + rect.width / 2 + (Math.random() * 100 - 50);
+        const posY = rect.top + rect.height / 2 + (Math.random() * 60 - 30);
         som.style.left = `${posX}px`; som.style.top = `${posY}px`;
-        som.style.setProperty('--rotacao', `${Math.random()*40 - 20}deg`);
-        
+        som.style.setProperty('--rotacao', `${Math.random() * 40 - 20}deg`);
+
         if (tipo === 'grande') som.style.fontSize = "30px";
         document.body.appendChild(som);
         setTimeout(() => som.remove(), 600);
     }
 
     function agendarSonsSincronizados() {
-        limparSonsAgendados(); 
-        timeoutsSom.push(setTimeout(() => { if(envelope.classList.contains('agitado')) { criarEfeitoTexto('pequeno'); tocarSomPapel(); }}, 400));
-        timeoutsSom.push(setTimeout(() => { if(envelope.classList.contains('agitado')) { criarEfeitoTexto('grande'); tocarSomPapel(); }}, 1400));
+        limparSonsAgendados();
+        timeoutsSom.push(setTimeout(() => { if (envelope.classList.contains('agitado')) { criarEfeitoTexto('pequeno'); tocarSomPapel(); } }, 400));
+        timeoutsSom.push(setTimeout(() => { if (envelope.classList.contains('agitado')) { criarEfeitoTexto('grande'); tocarSomPapel(); } }, 1400));
     }
     function limparSonsAgendados() { timeoutsSom.forEach(id => clearTimeout(id)); timeoutsSom = []; }
 
     // --- 4. DIGITAÇÃO DA CARTA ---
     function iniciarDigitacaoMagica() {
         const paragrafos = document.querySelectorAll('#texto-origem p');
-        let idx = 0; areaTextoMagico.innerHTML = ""; 
+        let idx = 0; areaTextoMagico.innerHTML = "";
 
         function digitar() {
             if (idx >= paragrafos.length) {
@@ -198,9 +198,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             range.setStart(textNode, charIdx);
                             range.setEnd(textNode, charIdx + 1);
                             const rect = range.getBoundingClientRect();
-                            if(rect.width > 0) criarParticulaNoCaractere(rect.right, rect.top + rect.height/2);
+                            if (rect.width > 0) criarParticulaNoCaractere(rect.right, rect.top + rect.height / 2);
                         }
-                    } catch(e) {}
+                    } catch (e) { }
                 }
                 charIdx++;
                 const divCarta = document.querySelector('.conteudo-carta');
@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function iniciarMapaDoMaroto() {
         gerarTrilhaCurva(1);
         setTimeout(() => { gerarTrilhaCurva(2); }, 2000);
-        setTimeout(iniciarIntroTrivia, 6000); 
+        setTimeout(iniciarIntroTrivia, 6000);
     }
 
     function gerarTrilhaCurva(zona) {
@@ -229,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const h = window.innerHeight;
         let minY, maxY;
         if (zona === 1) { minY = 50; maxY = (h / 2) - 50; } else { minY = (h / 2) + 50; maxY = h - 50; }
-        const direcao = Math.random() > 0.5 ? 1 : -1; 
+        const direcao = Math.random() > 0.5 ? 1 : -1;
         let sx = (direcao === 1) ? -50 : w + 50;
         let ex = (direcao === 1) ? w + 50 : -50;
         const sy = Math.random() * (maxY - minY) + minY;
@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const dx = 2 * invT * (cx - sx) + 2 * t * (ex - cx);
             const dy = 2 * invT * (cy - sy) + 2 * t * (ey - cy);
             const angRad = Math.atan2(dy, dx);
-            const rot = angRad * (180 / Math.PI) + 90; 
+            const rot = angRad * (180 / Math.PI) + 90;
 
             const pe = document.createElement('div');
             pe.classList.add('pegada');
@@ -264,52 +264,52 @@ document.addEventListener("DOMContentLoaded", () => {
             camadaMapa.appendChild(pe);
             setTimeout(() => pe.remove(), 3500);
             atual++;
-        }, 300); 
+        }, 300);
     }
 
     // --- 5.5 QUIZ TRIVIA (ATUALIZADO: MONITOR CHEFE) ---
     const perguntasTrivia = [
-        { 
-            pergunta: "Vamos começar com sinceridade total. Se eu te oferecesse um suco de abóbora com 3 gotas de Veritaserum (a poção da verdade absoluta) e perguntasse 'Quem é o seu bruxo favorito?', o que você seria obrigada a responder?", 
-            opcoes: ["Harry Potter", "Stevan (O Monitor Chefe)", "Rony Weasley", "Draco Malfoy"], 
-            correta: 1, 
-            explicacao: "Sob o efeito do Veritaserum, é impossível mentir. A verdade do seu coração seria revelada imediatamente." 
+        {
+            pergunta: "Vamos começar com sinceridade total. Se eu te oferecesse um suco de abóbora com 3 gotas de Veritaserum (a poção da verdade absoluta) e perguntasse 'Quem é o seu bruxo favorito?', o que você seria obrigada a responder?",
+            opcoes: ["Harry Potter", "Stevan (O Monitor Chefe)", "Rony Weasley", "Draco Malfoy"],
+            correta: 1,
+            explicacao: "Sob o efeito do Veritaserum, é impossível mentir. A verdade do seu coração seria revelada imediatamente."
         },
-        { 
-            pergunta: "Vamos testar se os Feitiços 'Repelo Trouxa' funcionam em você. Se você fosse uma impostora tentando olhar para o Castelo de Hogwarts, o que seus olhos veriam?", 
-            opcoes: ["Um castelo brilhante e convidativo", "Um terreno baldio vazio", "Ruínas velhas com um aviso de 'PERIGO'", "Uma névoa espessa sem fim"], 
-            correta: 2, 
-            explicacao: "É assim que protegemos a escola. Se você vê o castelo, a magia te aceita." 
+        {
+            pergunta: "Vamos testar se os Feitiços 'Repelo Trouxa' funcionam em você. Se você fosse uma impostora tentando olhar para o Castelo de Hogwarts, o que seus olhos veriam?",
+            opcoes: ["Um castelo brilhante e convidativo", "Um terreno baldio vazio", "Ruínas velhas com um aviso de 'PERIGO'", "Uma névoa espessa sem fim"],
+            correta: 2,
+            explicacao: "É assim que protegemos a escola. Se você vê o castelo, a magia te aceita."
         },
-        { 
-            pergunta: "Defesa Contra as Artes das Trevas: Um Bicho-Papão apareceu e tentou te assustar mostrando um futuro impossível onde não estamos juntos. Qual feitiço você usa para mostrar que esse medo é bobo e rir da cara dele?", 
-            opcoes: ["Avada Kedavra", "Riddikulus", "Expelliarmus", "Crucio"], 
-            correta: 1, 
-            explicacao: "O feitiço Riddikulus transforma o medo em algo engraçado. A ideia de não estarmos juntos é tão absurda que chega a ser ridícula, não é?" 
+        {
+            pergunta: "Defesa Contra as Artes das Trevas: Um Bicho-Papão apareceu e tentou te assustar mostrando um futuro impossível onde não estamos juntos. Qual feitiço você usa para mostrar que esse medo é bobo e rir da cara dele?",
+            opcoes: ["Avada Kedavra", "Riddikulus", "Expelliarmus", "Crucio"],
+            correta: 1,
+            explicacao: "O feitiço Riddikulus transforma o medo em algo engraçado. A ideia de não estarmos juntos é tão absurda que chega a ser ridícula, não é?"
         },
-        { 
-            pergunta: "A Amortentia é a poção do amor mais poderosa do mundo. Para provar que você sente a magia do amor, me diga: qual é a característica mais peculiar do cheiro dela?", 
-            opcoes: ["Tem cheiro de rosas para todos", "Não possui cheiro algum", "Tem um cheiro diferente para cada pessoa, baseado no que ela ama", "Tem cheiro de caldeirão novo"], 
-            correta: 2, 
-            explicacao: "Ela reflete a atração pessoal. Para mim, por exemplo, ela tem exatamente o seu perfume." 
+        {
+            pergunta: "A Amortentia é a poção do amor mais poderosa do mundo. Para provar que você sente a magia do amor, me diga: qual é a característica mais peculiar do cheiro dela?",
+            opcoes: ["Tem cheiro de rosas para todos", "Não possui cheiro algum", "Tem um cheiro diferente para cada pessoa, baseado no que ela ama", "Tem cheiro de caldeirão novo"],
+            correta: 2,
+            explicacao: "Ela reflete a atração pessoal. Para mim, por exemplo, ela tem exatamente o seu perfume."
         },
-        { 
-            pergunta: "O Monitor decidiu usar Legilimência (ler mentes) para verificar se você é uma espiã ou se é realmente a minha namorada. O que ele encontraria na sua mente com certeza absoluta?", 
-            opcoes: ["Planos para roubar minha sobremesa", "A senha do Wi-Fi de Hogwarts", "A certeza de que sou o grande amor da sua vida", "Vontade de dormir"], 
-            correta: 2, 
-            explicacao: "Não adianta usar Oclumência para esconder... seus olhos já me dizem isso todo dia. Identidade confirmada." 
+        {
+            pergunta: "O Monitor decidiu usar Legilimência (ler mentes) para verificar se você é uma espiã ou se é realmente a minha namorada. O que ele encontraria na sua mente com certeza absoluta?",
+            opcoes: ["Planos para roubar minha sobremesa", "A senha do Wi-Fi de Hogwarts", "A certeza de que sou o grande amor da sua vida", "Vontade de dormir"],
+            correta: 2,
+            explicacao: "Não adianta usar Oclumência para esconder... seus olhos já me dizem isso todo dia. Identidade confirmada."
         },
-        { 
-            pergunta: "O Monitor ganhou acesso à Penseira para guardar memórias eternas. Se eu tivesse que escolher apenas UMA lembrança nossa para rever para sempre, qual seria?", 
-            opcoes: ["O dia do nosso primeiro beijo", "O dia 12/12/2018", "Aquele dia que rimos sem parar", "É impossível escolher. Eu guardaria cada segundo dos últimos 7 anos"], 
-            correta: 3, 
-            explicacao: "Uma magia como a nossa não cabe em um frasco só. Minha memória favorita é a nossa história inteira." 
+        {
+            pergunta: "O Monitor ganhou acesso à Penseira para guardar memórias eternas. Se eu tivesse que escolher apenas UMA lembrança nossa para rever para sempre, qual seria?",
+            opcoes: ["O dia do nosso primeiro beijo", "O dia 12/12/2018", "Aquele dia que rimos sem parar", "É impossível escolher. Eu guardaria cada segundo dos últimos 7 anos"],
+            correta: 3,
+            explicacao: "Uma magia como a nossa não cabe em um frasco só. Minha memória favorita é a nossa história inteira."
         },
-        { 
-            pergunta: "Última verificação do Ministério: Trouxas confiam em ciência, Comensais em poder. Em qual magia superior você confia para vencer o tempo e a morte?", 
-            opcoes: ["A Varinha das Varinhas", "A Pedra Filosofal", "O Nosso Amor", "O Expecto Patronum"], 
-            correta: 2, 
-            explicacao: "Dumbledore sempre disse: é uma força mais maravilhosa e mais terrível que a morte. E ela é nossa." 
+        {
+            pergunta: "Última verificação do Ministério: Trouxas confiam em ciência, Comensais em poder. Em qual magia superior você confia para vencer o tempo e a morte?",
+            opcoes: ["A Varinha das Varinhas", "A Pedra Filosofal", "O Nosso Amor", "O Expecto Patronum"],
+            correta: 2,
+            explicacao: "Dumbledore sempre disse: é uma força mais maravilhosa e mais terrível que a morte. E ela é nossa."
         }
     ];
 
@@ -363,7 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const btnNext = document.getElementById('btn-next-trivia');
         const novoBtn = btnNext.cloneNode(true);
         btnNext.parentNode.replaceChild(novoBtn, btnNext);
-        
+
         novoBtn.addEventListener('click', () => {
             tocarSomPapel();
             indicePerguntaTrivia++;
@@ -388,15 +388,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // --- 6. MINI GAME: POMO (COM DIFICULDADE AJUSTÁVEL) ---
-    let tentativasFuga = 0; 
+    let tentativasFuga = 0;
 
     function iniciarMiniGamePomo() {
         const camadaJogo = document.getElementById('camada-jogo');
         const textoAviso = document.getElementById('texto-aviso');
         const textoMissao = document.getElementById('texto-missao');
         const pomo = document.getElementById('pomo');
-        
-        tentativasFuga = 0; 
+
+        tentativasFuga = 0;
 
         camadaJogo.classList.remove('escondido');
         setTimeout(() => textoAviso.classList.add('aparecer'), 500);
@@ -424,11 +424,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const novoY = Math.random() * maxH;
 
         pomo.style.left = `${novoX}px`; pomo.style.top = `${novoY}px`;
-        
+
         const indiceSom = Math.floor(Math.random() * listaSonsPomo.length);
         const somVoo = new Audio(listaSonsPomo[indiceSom]);
-        somVoo.volume = CONFIG.volumes.pomo_voando; 
-        somVoo.play().catch(e=>{});
+        somVoo.volume = CONFIG.volumes.pomo_voando;
+        somVoo.play().catch(e => { });
 
         setTimeout(moverPomo, 600);
     }
@@ -444,10 +444,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const maxH = window.innerHeight - 100;
             pomo.style.left = `${Math.random() * maxW}px`;
             pomo.style.top = `${Math.random() * maxH}px`;
-            
+
             const somFuga = new Audio(listaSonsPomo[0]);
             somFuga.volume = CONFIG.volumes.pomo_fuga;
-            somFuga.play().catch(()=>{});
+            somFuga.play().catch(() => { });
         }
     });
 
@@ -460,12 +460,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         pomo.classList.add('capturado');
         pomo.style.left = 'calc(50% - 60px)'; pomo.style.top = 'calc(50% - 60px)';
-        
+
         document.getElementById('texto-missao').style.opacity = '0';
         const msgVitoria = document.getElementById('mensagem-vitoria');
         msgVitoria.classList.remove('escondido');
         msgVitoria.classList.add('aparecer');
-        
+
         audioMagia.play();
     });
 
@@ -474,13 +474,53 @@ document.addEventListener("DOMContentLoaded", () => {
         iniciarCerimoniaChapeu();
     });
 
-    // --- 7. CHAPÉU SELETOR E QUIZ ---
+    // --- 7. CHAPÉU SELETOR PERGUNTAS ---
     const perguntasChapeu = [
-        { pergunta: "Estamos fugindo de tudo e de todos e a Sala Precisa aparece para nós. Quando abrimos a porta, o que encontramos lá dentro?", opcoes: ["Uma fortaleza com mapas táticos", "Uma biblioteca infinita", "Um estoque de fogos Weasley", "Uma estufa quentinha e comida"] },
-        { pergunta: "Acabamos de aparecer na capa do Profeta Diário como 'Procurados'. O que nós fizemos?", opcoes: ["Roubamos um dragão", "Invadimos o Ministério", "Eu fiz um amigo errado e você foi leal", "Compramos a prisão"] },
-        { pergunta: "A música para de repente no Baile de Inverno e todos olham para nós. Por quê?", opcoes: ["Dança ridícula", "Trajes impecáveis", "Duelo de bateria", "Debatendo feitiços no canto"] },
-        { pergunta: "Estamos cumprindo detenção à meia-noite na Floresta Proibida. Qual foi o crime?", opcoes: ["Banho na Sra. Nor-r-ra", "Seção Reservada", "Roubo de tortas", "Fomos incriminados"] },
-        { pergunta: "Se o nosso namoro fosse um feitiço único, o que ele faria?", opcoes: ["Protego Maxima", "Lumos Solem", "Accio", "Felix Felicis"] }
+        { 
+            pergunta: "Estamos em Hogsmeade e começa a nevar forte. Em vez de voltar para o castelo, eu sugiro uma aventura. Para onde você me levaria?", 
+            opcoes: [
+                "Para a Casa dos Gritos, ver se os fantasmas são reais", 
+                "Para uma livraria escondida em um beco que só você conhece", 
+                "Para o Três Vassouras, beber cerveja amanteigada no calor da lareira", 
+                "Para a Dedosdemel, tentar pegar os melhores doces do estoque"
+            ] 
+        },
+        { 
+            pergunta: "Encontramos o Espelho de Ojesed, que mostra o desejo mais profundo do coração. Quando olhamos juntos, o que vemos?", 
+            opcoes: [
+                "Nós dois viajando o mundo mágico e descobrindo segredos antigos", 
+                "Nós dois liderando uma revolução mágica de sucesso", 
+                "Uma casa cheia, tranquila, com um belo jardim e muita paz", 
+                "Nós dois em uma batalha épica, vencendo contra todas as probabilidades"
+            ] 
+        },
+        { 
+            pergunta: "Durante uma aula de Poções, eu acidentalmente explodo meu caldeirão (de novo). Qual a sua reação imediata?", 
+            opcoes: [
+                "Rir alto da minha cara, mas me ajudar a limpar tudo com carinho", 
+                "Revirar os olhos, mas consertar minha poção discretamente para eu não zerar", 
+                "Entrar na frente para me defender quando o Snape vier tirar pontos", 
+                "Analisar a explosão para entender quimicamente onde eu errei na mistura"
+            ] 
+        },
+        { 
+            pergunta: "Se tivéssemos que guardar a alma do nosso relacionamento em um objeto eterno, qual seria?", 
+            opcoes: [
+                "Um anel de família antigo e valioso", 
+                "Uma espada que só aparece quando precisamos lutar", 
+                "Um álbum de fotos feito à mão com nossas memórias", 
+                "Uma bússola que aponta não para o norte, mas para sonhos impossíveis"
+            ] 
+        },
+        { 
+            pergunta: "Por fim, o Chapéu precisa saber: O que torna a sua magia diferente da de todos os outros?", 
+            opcoes: [
+                "Eu protejo quem amo com uma ferocidade incontrolável", 
+                "Eu transformo qualquer dia comum em algo criativo e único", 
+                "Eu tenho a ambição de fazer o impossível acontecer", 
+                "Eu permaneço constante e leal, não importa a tempestade"
+            ] 
+        }
     ];
 
     function iniciarCerimoniaChapeu() {
@@ -503,12 +543,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const reacao = CONFIG.reacoes_quiz[indexPergunta];
         const audioSrc = listaAudiosReacoes[indexPergunta]; // Pega da lista mapeada
-        
-        areaOpcoes.innerHTML = ""; 
+
+        areaOpcoes.innerHTML = "";
 
         const audio = new Audio(audioSrc);
         audio.volume = CONFIG.volumes.chapeu_fala;
-        audio.play().catch(e=>{});
+        audio.play().catch(e => { });
 
         balao.innerText = reacao.texto;
         balao.classList.remove('escondido');
@@ -529,7 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const imgChapeu = document.getElementById('img-chapeu');
 
         areaOpcoes.innerHTML = "";
-        
+
         if (index >= perguntasChapeu.length) {
             decidirCasa();
             return;
@@ -543,13 +583,13 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             textoChapeu.innerText = dados.pergunta;
             textoChapeu.style.opacity = 1;
-            
+
             dados.opcoes.forEach((opcao, i) => {
                 const btn = document.createElement('button');
                 btn.classList.add('botao-resposta');
                 btn.innerText = opcao;
                 btn.style.animationDelay = `${i * 0.1}s`;
-                
+
                 btn.addEventListener('click', () => {
                     tocarSomPapel();
                     reagirChapeu(index, () => {
@@ -566,15 +606,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const textoChapeu = document.getElementById('texto-chapeu');
         const areaOpcoes = document.getElementById('opcoes-chapeu');
         const containerChapeu = document.querySelector('.chapeu-container');
-        
+
         textoChapeu.innerText = "";
         areaOpcoes.innerHTML = "";
-        
+
         audioChapeuFinal.currentTime = 0;
-        audioChapeuFinal.play().catch(e=>{});
+        audioChapeuFinal.play().catch(e => { });
 
         containerChapeu.classList.add('chapeu-pensando');
-        
+
         // Usa os tempos do CONFIG
         const T = CONFIG.tempos_chapeu;
         const legendas = [
@@ -594,16 +634,16 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             containerChapeu.classList.remove('chapeu-pensando');
             containerChapeu.classList.add('chapeu-gritando');
-            textoChapeu.innerText = ""; 
-            
-            audioMagia.currentTime = 0; 
+            textoChapeu.innerText = "";
+
+            audioMagia.currentTime = 0;
             audioMagia.play();
 
             const resultado = document.getElementById('resultado-final');
             resultado.classList.remove('escondido');
             setTimeout(() => resultado.classList.add('revelar'), 100);
-            
-            for(let i=0; i<60; i++) {
+
+            for (let i = 0; i < 60; i++) {
                 setTimeout(criarParticulaFinal, i * 40);
             }
 
@@ -626,7 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
             audioDestrancar.play();
             btnAlohomora.style.transform = 'scale(1.5)';
             btnAlohomora.style.opacity = '0';
-            
+
             const tituloFinal = document.getElementById('titulo-final');
             const textoInstrucao = document.getElementById('texto-instrucao');
             tituloFinal.style.opacity = '0';
@@ -640,8 +680,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 const msgAmor = document.getElementById('mensagem-final-amor');
                 msgAmor.classList.remove('escondido');
                 setTimeout(() => msgAmor.classList.add('revelar'), 100);
-                
-                for(let i=0; i<100; i++) {
+
+                for (let i = 0; i < 100; i++) {
                     setTimeout(() => criarParticulaFinal(), i * 30);
                 }
             }, 1000);
@@ -650,7 +690,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- 10. CRONÔMETRO (VIRA-TEMPO) ---
     const btnViraTempo = document.getElementById('btn-vira-tempo');
-    
+
     if (btnViraTempo) {
         btnViraTempo.addEventListener('click', () => {
             document.getElementById('camada-final').style.opacity = '0';
@@ -666,11 +706,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function iniciarContagemTempo() {
         // Data: 12/12/2018 00:00 (Brasília)
-        const dataInicio = new Date(2018, 11, 12, 0, 0, 0); 
+        const dataInicio = new Date(2018, 11, 12, 0, 0, 0);
 
         function atualizar() {
             const agora = new Date();
-            
+
             let anos = agora.getFullYear() - dataInicio.getFullYear();
             let mesAtual = agora.getMonth();
             let diaAtual = agora.getDate();
@@ -683,9 +723,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let ultimoAniversario = new Date(dataInicio);
             ultimoAniversario.setFullYear(dataInicio.getFullYear() + anos);
-            
+
             let diff = agora - ultimoAniversario;
-            
+
             const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
             const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -705,9 +745,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function criarParticulaFinal() {
         const p = document.createElement('div');
         p.classList.add('po-magico');
-        p.style.background = Math.random() > 0.5 ? '#0e1a40' : '#946b2d'; 
-        const x = window.innerWidth/2 + (Math.random()-0.5) * 400;
-        const y = window.innerHeight/2 + (Math.random()-0.5) * 400;
+        p.style.background = Math.random() > 0.5 ? '#0e1a40' : '#946b2d';
+        const x = window.innerWidth / 2 + (Math.random() - 0.5) * 400;
+        const y = window.innerHeight / 2 + (Math.random() - 0.5) * 400;
         p.style.left = x + 'px'; p.style.top = y + 'px';
         p.style.width = '8px'; p.style.height = '8px';
         document.body.appendChild(p);
@@ -716,7 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- EVENTOS INICIAIS ---
     btnIniciar.addEventListener('click', () => {
-        audioMagia.play().catch(e=>{});
+        audioMagia.play().catch(e => { });
         telaInicial.classList.add('escondido');
         setTimeout(() => {
             envelope.classList.add('voando-entrada');
@@ -724,8 +764,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 500);
     });
 
-    envelope.addEventListener('animationstart', (e) => { if(e.animationName==='se-mexendo') agendarSonsSincronizados(); });
-    envelope.addEventListener('animationiteration', (e) => { if(e.animationName==='se-mexendo') agendarSonsSincronizados(); });
+    envelope.addEventListener('animationstart', (e) => { if (e.animationName === 'se-mexendo') agendarSonsSincronizados(); });
+    envelope.addEventListener('animationiteration', (e) => { if (e.animationName === 'se-mexendo') agendarSonsSincronizados(); });
     envelope.addEventListener('animationend', (e) => {
         if (e.animationName === 'rota-de-voo') {
             audioMagia.pause(); envelope.classList.remove('voando-entrada');
@@ -742,7 +782,7 @@ document.addEventListener("DOMContentLoaded", () => {
             envelope.classList.remove('agitado');
             envelope.classList.add('aberto');
             audioAbrir.play();
-            audioTema.play().catch(e=>{}); 
+            audioTema.play().catch(e => { });
             limparSonsAgendados();
             if (!textoJaDigitado) {
                 setTimeout(iniciarDigitacaoMagica, 1000);
@@ -755,7 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnVarinha.addEventListener('click', (e) => {
             e.stopPropagation();
             document.body.classList.add('modo-bruxo');
-            audioMagia.currentTime = 0; audioMagia.play().catch(e=>{});
+            audioMagia.currentTime = 0; audioMagia.play().catch(e => { });
             btnVarinha.style.display = 'none';
             btnMapa.classList.remove('escondido');
             btnMapa.classList.add('mostrar-suave');
@@ -765,7 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnMapa) {
         btnMapa.addEventListener('click', (e) => {
             e.stopPropagation();
-            audioMapa.play().catch(e=>{});
+            audioMapa.play().catch(e => { });
             areaBotoes.innerHTML = ''; areaBotoes.style.display = 'none';
             envelope.classList.add('sumindo');
             setTimeout(() => camadaMapa.classList.add('abrindo'), 200);
