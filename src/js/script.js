@@ -294,13 +294,13 @@ document.addEventListener("DOMContentLoaded", () => {
             explicacao: "Ela reflete a atração pessoal. Para mim, por exemplo, ela tem exatamente o seu perfume."
         },
         {
-            pergunta: "O Monitor decidiu usar Legilimência (ler mentes) para verificar se você é uma espiã ou se é realmente a minha namorada. O que ele encontraria na sua mente com certeza absoluta?",
+            pergunta: "Decidi usar Legilimência (ler mentes) para verificar se você é uma espiã ou se é realmente a minha namorada. O que eu encontraria na sua mente com certeza absoluta?",
             opcoes: ["Planos para roubar minha sobremesa", "A senha do Wi-Fi de Hogwarts", "A certeza de que sou o grande amor da sua vida", "Vontade de dormir"],
             correta: 2,
-            explicacao: "Não adianta usar Oclumência para esconder... seus olhos já me dizem isso todo dia. Identidade confirmada."
+            explicacao: "Não adianta usar Oclumência para esconder... seus olhos já me dizem isso todo dia."
         },
         {
-            pergunta: "O Monitor ganhou acesso à Penseira para guardar memórias eternas. Se eu tivesse que escolher apenas UMA lembrança nossa para rever para sempre, qual seria?",
+            pergunta: "Você ganhou acesso à Penseira para guardar memórias eternas. Se você tivesse que escolher apenas UMA lembrança nossa para rever para sempre, qual seria?",
             opcoes: ["O dia do nosso primeiro beijo", "O dia 12/12/2018", "Aquele dia que rimos sem parar", "É impossível escolher. Eu guardaria cada segundo dos últimos 7 anos"],
             correta: 3,
             explicacao: "Uma magia como a nossa não cabe em um frasco só. Minha memória favorita é a nossa história inteira."
@@ -495,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ] 
         },
         { 
-            pergunta: "Durante uma aula de Poções, eu acidentalmente explodo meu caldeirão (de novo). Qual a sua reação imediata?", 
+            pergunta: "Durante uma aula de Poções, eu acidentalmente explodo meu caldeirão. Qual a sua reação imediata?", 
             opcoes: [
                 "Rir alto da minha cara, mas me ajudar a limpar tudo com carinho", 
                 "Revirar os olhos, mas consertar minha poção discretamente para eu não zerar", 
